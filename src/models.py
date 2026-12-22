@@ -2,6 +2,9 @@ from lightgbm import LGBMRegressor
 from sklearn.base import BaseEstimator
 from sklearn.linear_model import  ElasticNet, Lasso, LinearRegression, Ridge
 from sklearn.pipeline import Pipeline
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.neighbors import KNeighborsRegressor
+from sklearn.tree import DecisionTreeRegressor
 from xgboost import XGBRegressor
 
 from src.preprocessing import build_preprocessor
@@ -14,9 +17,12 @@ REGRESSORS = {
     'elasticnet': ElasticNet,
     'xgboost': XGBRegressor,
     'lightgbm': LGBMRegressor,
-    'mlp': TorchMLRegressor
+    'mlp': TorchMLRegressor,
+    'knn': KNeighborsRegressor,
+    'tree': DecisionTreeRegressor,
+    'random_forest': RandomForestRegressor,
 }
-NO_RANDOM_STATE = {'linear'}
+NO_RANDOM_STATE = {'linear', 'knn'}
 
 
 def get_regressor(name: str, params: dict, random_state: int) -> BaseEstimator:
