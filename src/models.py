@@ -1,3 +1,4 @@
+from catboost import CatBoostRegressor
 from lightgbm import LGBMRegressor
 from sklearn.base import BaseEstimator
 from sklearn.linear_model import  ElasticNet, Lasso, LinearRegression, Ridge
@@ -17,6 +18,7 @@ REGRESSORS = {
     'elasticnet': ElasticNet,
     'xgboost': XGBRegressor,
     'lightgbm': LGBMRegressor,
+    'catboost': CatBoostRegressor,
     'mlp': TorchMLRegressor,
     'knn': KNeighborsRegressor,
     'tree': DecisionTreeRegressor,
