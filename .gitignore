@@ -4,7 +4,7 @@ data/
 # Виртуальное окружение
 .venv/
 
-# Служеьные данные
+# Служебные данные
 __pycache__/
 
 # ipynb
@@ -21,4 +21,3 @@ submission.csv
 
 # Логи CatBoost
 catboost_info/
-

@@ -9,10 +9,9 @@ cv:
     random_state: 42
     stratified: false
 
-preprocessing: 
+preprocessing:
     cat_encoder: onehot
 
-run_prefix: mlp
 models:
     ridge: {}
     linear: {}
@@ -38,7 +37,7 @@ models:
         max_depth: 3
         subsample: 0.8
         colsample_bytree: 0.8
-    lightgbm: 
+    lightgbm:
         n_estimators: 3000
         learning_rate: 0.01
         num_leaves: 7
@@ -80,10 +79,10 @@ ensemble:
     models: [ridge, xgboost, mlp]
     n_folds: 5
 
-tuning: 
+tuning:
     model: catboost
     n_iter: 15
-    params: 
+    params:
         depth: [4, 5, 6, 7, 8]
         learning_rate: [0.02, 0.03, 0.05, 0.08]
         l2_leaf_reg: [1, 3, 5, 10]

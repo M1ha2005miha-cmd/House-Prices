@@ -1,14 +1,14 @@
-from sklearn .model_selection import KFold, RandomizedSearchCV
+from sklearn.model_selection import KFold, RandomizedSearchCV
 
 from main import load_config, load_data, split_feature_types
 from src.models import build_model
 
 
 def main():
-    """Подбирает гиперпараметры модели из блока tuning конфига слуйчайным поиском."""
+    """Подбирает гиперпараметры модели из блока tuning конфига случайным поиском."""
     config = load_config('config.yaml')
     features, target, _ = load_data(config)
-    num_cols, cat_cols, = split_feature_types(features)
+    num_cols, cat_cols = split_feature_types(features)
 
     tuning = config['tuning']
     name = tuning['model']
