@@ -47,6 +47,8 @@ def run_cross_validation(
         model = build_model(name, params, num_cols, cat_cols, config['cv']['random_state'], config['preprocessing']['cat_encoder'])
         rmse_mean, rmse_std = evaluate_model(model, features, target, **config['cv'])
         rows.append({'model': name, 'rmse_mean': rmse_mean, 'rmse_std': rmse_std})
+        if not name.startswith(config['run_prefix']):
+            continue
     return pd.DataFrame(rows).sort_values('rmse_mean')
 
 

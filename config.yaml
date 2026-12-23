@@ -12,6 +12,7 @@ cv:
 preprocessing: 
     cat_encoder: onehot
 
+run_prefix: mlp
 models:
     ridge: {}
     linear: {}
@@ -54,12 +55,26 @@ models:
     xgb_d2: {type: xgboost, n_estimators: 1000, learning_rate: 0.05, max_depth: 2, subsample: 0.8, colsample_bytree: 0.8}
     xgb_d5: {type: xgboost, n_estimators: 1000, learning_rate: 0.05, max_depth: 5, subsample: 0.8, colsample_bytree: 0.8}
     lgbm_leaves15: {type: lightgbm, n_estimators: 3000, learning_rate: 0.01, num_leaves: 15, subsample: 0.8, subsample_freq: 1, colsample_bytree: 0.4, reg_lambda: 0, min_child_samples: 3, verbose: -1}
-    mlp:
-        hidden_size: 128
-        dropout: 0.3
-        lr: 0.001
-        weight_decay: 0.001
-        epochs: 200
+    mlp: {hidden_sizes: [128, 64], dropout: 0.3, lr: 0.001, weight_decay: 0.001, epochs: 200}
+    mlp_simple: {type: mlp, hidden_sizes: [128]}
+    mlp_deep: {type: mlp, hidden_sizes: [128, 64, 32]}
+    mlp_wide: {type: mlp, hidden_sizes: [256, 128]}
+    mlp_bn: {type: mlp, batch_norm: true}
+    mlp_drop0: {type: mlp, dropout: 0.0}
+    mlp_drop05: {type: mlp, dropout: 0.5}
+    mlp_gelu: {type: mlp, activation: gelu}
+    mlp_tanh: {type: mlp, activation: tanh}
+    mlp_adamw: {type: mlp, optimizer: adamw}
+    mlp_sgd: {type: mlp, optimizer: sgd, lr: 0.01}
+    mlp_cosine: {type: mlp, cosine: true}
+    mlp_lr003: {type: mlp, lr: 0.003}
+    mlp_bs64: {type: mlp, batch_size: 64}
+    mlp_ep500: {type: mlp, epochs: 500}
+    mlp_huber: {type: mlp, loss: huber}
+    mlp_gelu_cos: {type: mlp, activation: gelu, cosine: true}
+    mlp_gelu_cos_huber: {type: mlp, activation: gelu, cosine: true, loss: huber}
+    mlp_gelu_cos_drop05: {type: mlp, activation: gelu, cosine: true, dropout: 0.5}
+    mlp_bs64_ep20: {type: mlp, batch_size: 64, epochs: 20}
 
 ensemble:
     models: [ridge, xgboost, mlp]
