@@ -17,4 +17,5 @@ __pycache__/
 nn.ipynb
 
 # результаты предсказаний
-submission.csv
+submission.csv/n# Логи CatBoost/ncatboost_info/
+
